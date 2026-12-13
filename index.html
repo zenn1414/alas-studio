@@ -94,7 +94,7 @@
             <div class="cartao__corpo">
               <h3>Barbearia do Zé</h3>
               <p>Escuro, clássico e com estilo. Serviços com preços, horário e marcação por WhatsApp.</p>
-              <a class="botao botao--escuro" href="exemplos/barbearia/index.html">Ver exemplo →</a>
+              <a class="botao botao--escuro" href="exemplos/barbearia/">Ver exemplo →</a>
             </div>
           </article>
 
@@ -106,7 +106,7 @@
             <div class="cartao__corpo">
               <h3>Café Central</h3>
               <p>Quente e acolhedor. Menu com preços, horário, morada e pedidos por WhatsApp.</p>
-              <a class="botao botao--escuro" href="exemplos/cafe/index.html">Ver exemplo →</a>
+              <a class="botao botao--escuro" href="exemplos/cafe/">Ver exemplo →</a>
             </div>
           </article>
         </div>
@@ -269,5 +269,21 @@
     </div>
   </footer>
 
+  <script>
+    // Navegação interna sem "#secção" no endereço
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var alvo = a.getAttribute('href') === '#topo' ? document.body : document.querySelector(a.getAttribute('href'));
+      if (!alvo) return;
+      e.preventDefault();
+      if (a.getAttribute('href') === '#topo') { window.scrollTo({ top: 0 }); } else { alvo.scrollIntoView(); }
+    });
+    if (location.hash) {
+      var inicial = document.querySelector(location.hash);
+      history.replaceState(null, '', location.pathname + location.search);
+      if (inicial) window.addEventListener('load', function () { inicial.scrollIntoView(); });
+    }
+  </script>
 </body>
 </html>
