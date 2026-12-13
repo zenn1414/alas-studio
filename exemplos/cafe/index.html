@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Central · Café, pastelaria e pequenos-almoços em Coimbra</title>
+  <meta name="description" content="Café Central: café de especialidade, pastelaria feita cá dentro e pequenos-almoços. Encomendas pelo WhatsApp.">
+
+  <!-- Tipos de letra próprios deste exemplo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Este exemplo usa o SEU próprio style.css (é independente do site principal) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Todos os dados deste site são fictícios.
+       Número de WhatsApp de exemplo: 351912345678 (procura e troca). -->
+
+  <!-- Ligação de regresso ao site principal -->
+  <div class="voltar">
+    <a href="../../index.html">← Voltar ao site principal</a>
+  </div>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="cabecalho">
+    <a href="#inicio" class="logo">Café <em>Central</em></a>
+    <nav class="menu-nav" aria-label="Menu">
+      <a href="#menu">Menu</a>
+      <a href="#visita">Horário &amp; morada</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INÍCIO ===== -->
+    <section id="inicio" class="hero">
+      <div class="hero__texto">
+        <p class="hero__selo">☕ Na Baixa desde 2011</p>
+        <!-- Aviso "Aberto agora / Fechado": é preenchido pelo JavaScript no fim da página -->
+        <p class="estado" data-estado hidden></p>
+        <h1>O café da esquina, <em>feito com calma.</em></h1>
+        <p>Café de especialidade, bolos feitos cá dentro todas as manhãs e uma mesa à janela à tua espera.</p>
+        <div class="hero__botoes">
+          <a class="botao botao--whatsapp"
+             href="https://wa.me/351912345678?text=Ol%C3%A1!%20Queria%20fazer%20uma%20encomenda."
+             target="_blank" rel="noopener">
+            Encomendar pelo WhatsApp
+          </a>
+          <a class="botao botao--linha" href="#menu">Ver o menu</a>
+        </div>
+      </div>
+
+      <!-- 📷 FOTO REAL: troca este bloco por
+           <img class="hero__imagem" src="fotos/cafe.jpg" alt="Interior do Café Central"> -->
+      <div class="hero__imagem" aria-hidden="true">
+        <div class="chavena">
+          <div class="chavena__vapor"><span></span><span></span><span></span></div>
+          <div class="chavena__copo"></div>
+          <div class="chavena__pires"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENU COM PREÇOS ===== -->
+    <section id="menu" class="seccao">
+      <h2 class="titulo">O nosso menu</h2>
+      <p class="titulo__sub">Preços com IVA incluído.</p>
+
+      <!-- Cada grupo é uma categoria. Para acrescentar um produto,
+           copia um <li> e muda o nome e o preço. -->
+      <div class="menu-grelha">
+
+        <div class="categoria">
+          <h3>Cafetaria</h3>
+          <ul>
+            <li><span>Café (bica)</span><b>0,80 €</b></li>
+            <li><span>Galão</span><b>1,40 €</b></li>
+            <li><span>Meia de leite</span><b>1,30 €</b></li>
+            <li><span>Cappuccino</span><b>2,20 €</b></li>
+            <li><span>Chá (várias infusões)</span><b>1,50 €</b></li>
+          </ul>
+        </div>
+
+        <div class="categoria">
+          <h3>Pastelaria</h3>
+          <ul>
+            <li><span>Pastel de nata</span><b>1,30 €</b></li>
+            <li><span>Croissant simples</span><b>1,20 €</b></li>
+            <li><span>Bolo do dia (fatia)</span><b>2,50 €</b></li>
+            <li><span>Queque de laranja</span><b>1,40 €</b></li>
+            <li><span>Pão de queijo (3 un.)</span><b>2,00 €</b></li>
+          </ul>
+        </div>
+
+        <div class="categoria categoria--destaque">
+          <h3>Pequeno-almoço</h3>
+          <ul>
+            <li><span>Torrada + galão</span><b>3,20 €</b></li>
+            <li><span>Tosta mista + sumo natural</span><b>5,50 €</b></li>
+            <li><span>Iogurte, granola e fruta</span><b>4,00 €</b></li>
+            <li><span>Panquecas com mel</span><b>4,80 €</b></li>
+          </ul>
+          <p class="categoria__nota">Servido até às 12:00.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== AVALIAÇÕES (fictícias, é um exemplo) =====
+         Num site real, usa avaliações verdadeiras (ex.: copiadas do Google, com autorização). -->
+    <section class="seccao avaliacoes-seccao" aria-labelledby="avaliacoes-titulo">
+      <h2 id="avaliacoes-titulo" class="titulo">Dizem que é <em>o melhor galão da Baixa</em></h2>
+      <p class="titulo__sub"><span class="estrelas" aria-hidden="true">★★★★★</span> 4,8 no Google · 320 avaliações</p>
+      <div class="avaliacoes">
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>O pastel de nata sai quentinho às 8h. Passo cá todos os dias antes do trabalho.</blockquote>
+          <figcaption>Inês P.</figcaption>
+        </figure>
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>Sítio calmo para trabalhar com o portátil, café a sério e pessoal muito simpático.</blockquote>
+          <figcaption>Miguel A.</figcaption>
+        </figure>
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>Encomendei um bolo de aniversário pelo WhatsApp e ficou perfeito. Super prático.</blockquote>
+          <figcaption>Sofia L.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== HORÁRIO E MORADA ===== -->
+    <section id="visita" class="seccao visita">
+      <div class="visita__cartao">
+        <h2 class="titulo titulo--pequeno">Horário</h2>
+        <p class="estado" data-estado hidden></p>
+        <!-- Se mudares o horário aqui, muda também no JavaScript no fim da página -->
+        <dl class="horario">
+          <div><dt>Segunda a Sexta</dt><dd>07:30 – 19:00</dd></div>
+          <div><dt>Sábado</dt><dd>08:30 – 19:00</dd></div>
+          <div><dt>Domingo</dt><dd>09:00 – 13:00</dd></div>
+          <div><dt>Feriados</dt><dd>Fechado</dd></div>
+        </dl>
+      </div>
+
+      <div class="visita__cartao">
+        <h2 class="titulo titulo--pequeno">Onde estamos</h2>
+        <address>
+          Rua Ferreira Borges, 112<br>
+          3000-180 Coimbra
+        </address>
+        <!-- Link para o Google Maps: muda o texto depois de "query=" (espaços = +) -->
+        <a class="botao botao--linha"
+           href="https://www.google.com/maps/search/?api=1&query=Rua+Ferreira+Borges+112+Coimbra"
+           target="_blank" rel="noopener">
+          📍 Abrir no Google Maps
+        </a>
+        <!-- 🗺️ Também podes pôr aqui um mapa do Google:
+             Google Maps → "Partilhar" → "Incorporar um mapa" → copia o <iframe>. -->
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="contacto">
+      <h2>Encomendas para levar ou para festas?</h2>
+      <p>Bolos inteiros, tabuleiros de salgados e cafés para o escritório. Diz-nos o que precisas.</p>
+      <a class="botao botao--whatsapp botao--grande"
+         href="https://wa.me/351912345678?text=Ol%C3%A1!%20Queria%20fazer%20uma%20encomenda."
+         target="_blank" rel="noopener">
+        Falar connosco no WhatsApp
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <!-- Instagram: troca "cafecentral_exemplo" pelo nome de utilizador real -->
+    <p class="rodape__social">
+      <a href="https://www.instagram.com/cafecentral_exemplo/" target="_blank" rel="noopener">Segue-nos no Instagram</a>
+    </p>
+    <p>© 2026 Café Central · Rua Ferreira Borges, 112, Coimbra</p>
+    <p class="rodape__nota">Site de exemplo com dados fictícios.</p>
+  </footer>
+
+  <!-- Botão de WhatsApp sempre visível no canto do ecrã -->
+  <a class="whatsapp-flutuante"
+     href="https://wa.me/351912345678?text=Ol%C3%A1!%20Queria%20fazer%20uma%20encomenda."
+     target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg>
+  </a>
+
+  <!-- =========================================================
+       AVISO "ABERTO AGORA"
+       Vê a hora do telemóvel/computador de quem visita e diz se está aberto.
+       ✏️ HORÁRIO: muda aqui se mudares a lista de horário.
+       0 = Domingo, 1 = Segunda ... 6 = Sábado. null = fechado nesse dia.
+       (Os feriados não são detetados automaticamente.)
+       Se não quiseres este aviso, podes apagar este <script> inteiro.
+       ========================================================= -->
+  <script>
+    const HORARIO = {
+      0: ["09:00", "13:00"],   // Domingo
+      1: ["07:30", "19:00"],   // Segunda
+      2: ["07:30", "19:00"],   // Terça
+      3: ["07:30", "19:00"],   // Quarta
+      4: ["07:30", "19:00"],   // Quinta
+      5: ["07:30", "19:00"],   // Sexta
+      6: ["08:30", "19:00"]    // Sábado
+    };
+
+    (function () {
+      const agora = new Date();
+      const hoje = HORARIO[agora.getDay()];
+      const minutosAgora = agora.getHours() * 60 + agora.getMinutes();
+      const emMinutos = (hora) => { const [h, m] = hora.split(":"); return h * 60 + Number(m); };
+
+      let texto = "Fechado agora";
+      let aberto = false;
+      if (hoje) {
+        if (minutosAgora >= emMinutos(hoje[0]) && minutosAgora < emMinutos(hoje[1])) {
+          aberto = true;
+          texto = "Aberto agora · fecha às " + hoje[1];
+        } else if (minutosAgora < emMinutos(hoje[0])) {
+          texto = "Fechado · abre hoje às " + hoje[0];
+        }
+      }
+
+      document.querySelectorAll("[data-estado]").forEach((el) => {
+        el.textContent = texto;
+        el.classList.add(aberto ? "estado--aberto" : "estado--fechado");
+        el.hidden = false;
+      });
+    })();
+  </script>
+
+</body>
+</html>

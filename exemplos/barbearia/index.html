@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia do Zé · Cortes clássicos em Braga</title>
+  <meta name="description" content="Barbearia do Zé: cortes clássicos, barba à navalha e bom ambiente. Marca pelo WhatsApp.">
+
+  <!-- Tipos de letra próprios deste exemplo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Este exemplo usa o SEU próprio style.css (é independente do site principal) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Todos os dados deste site são fictícios.
+       Número de WhatsApp de exemplo: 351912345678 (procura e troca). -->
+
+  <!-- Ligação de regresso ao site principal -->
+  <div class="voltar">
+    <a href="../../index.html">← Voltar ao site principal</a>
+  </div>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="cabecalho">
+    <a href="#inicio" class="logo">
+      <span class="logo__poste" aria-hidden="true"></span>
+      Barbearia do Zé
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#horario">Horário</a>
+      <a href="#morada">Onde estamos</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INÍCIO ===== -->
+    <section id="inicio" class="hero">
+      <!-- 📷 FOTO REAL: troca o fundo do .hero no style.css por uma foto da barbearia
+           (procura "FOTO DO TOPO" no style.css). -->
+      <div class="hero__conteudo">
+        <p class="hero__desde">Desde 1998 · Braga</p>
+        <!-- Aviso "Aberto agora / Fechado": é preenchido pelo JavaScript no fim da página -->
+        <p class="estado" data-estado hidden></p>
+        <h1>Corte certo.<br>Barba feita.<br><span>Conversa boa.</span></h1>
+        <p class="hero__texto">Cortes clássicos e modernos, barba à navalha com toalha quente. Sem pressas, como deve ser.</p>
+        <a class="botao botao--whatsapp"
+           href="https://wa.me/351912345678?text=Ol%C3%A1%20Z%C3%A9!%20Queria%20marcar%20um%20corte."
+           target="_blank" rel="noopener">
+          Marcar pelo WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== FAIXA ===== -->
+    <div class="faixa" aria-hidden="true">
+      <span>Corte</span><span>✂</span><span>Barba</span><span>✂</span><span>Navalha</span><span>✂</span><span>Toalha quente</span>
+    </div>
+
+    <!-- ===== SERVIÇOS E PREÇOS ===== -->
+    <section id="servicos" class="seccao">
+      <h2 class="titulo">Serviços <small>&amp; preços</small></h2>
+
+      <!-- Para acrescentar um serviço, copia um <li> inteiro e muda o texto e o preço -->
+      <ul class="servicos">
+        <li class="servico">
+          <div class="servico__linha">
+            <h3>Corte clássico</h3>
+            <span class="servico__pontos" aria-hidden="true"></span>
+            <span class="servico__preco">12 €</span>
+          </div>
+          <p>Tesoura e máquina, lavagem e acabamento.</p>
+        </li>
+        <li class="servico">
+          <div class="servico__linha">
+            <h3>Degradê (fade)</h3>
+            <span class="servico__pontos" aria-hidden="true"></span>
+            <span class="servico__preco">14 €</span>
+          </div>
+          <p>Degradê à medida, do mais suave ao mais marcado.</p>
+        </li>
+        <li class="servico">
+          <div class="servico__linha">
+            <h3>Barba à navalha</h3>
+            <span class="servico__pontos" aria-hidden="true"></span>
+            <span class="servico__preco">10 €</span>
+          </div>
+          <p>Toalha quente, navalha e óleo para a barba.</p>
+        </li>
+        <li class="servico servico--destaque">
+          <div class="servico__linha">
+            <h3>Corte + Barba</h3>
+            <span class="servico__pontos" aria-hidden="true"></span>
+            <span class="servico__preco">20 €</span>
+          </div>
+          <p>O serviço completo. O mais pedido da casa.</p>
+        </li>
+        <li class="servico">
+          <div class="servico__linha">
+            <h3>Corte criança (até 12 anos)</h3>
+            <span class="servico__pontos" aria-hidden="true"></span>
+            <span class="servico__preco">9 €</span>
+          </div>
+          <p>Paciência incluída.</p>
+        </li>
+      </ul>
+
+      <!-- 📷 FOTOS REAIS: troca cada <div class="foto ..."> por
+           <img class="foto" src="fotos/corte1.jpg" alt="Descrição da foto"> -->
+      <div class="galeria" aria-label="Galeria (espaço para fotos)">
+        <div class="foto foto--1"><span>Foto do espaço</span></div>
+        <div class="foto foto--2"><span>Foto de um corte</span></div>
+        <div class="foto foto--3"><span>Foto da equipa</span></div>
+      </div>
+    </section>
+
+    <!-- ===== AVALIAÇÕES (fictícias, é um exemplo) =====
+         Num site real, usa avaliações verdadeiras (ex.: copiadas do Google, com autorização). -->
+    <section class="seccao seccao--avaliacoes" aria-labelledby="avaliacoes-titulo">
+      <h2 id="avaliacoes-titulo" class="titulo">Quem vem, <small>volta.</small></h2>
+      <p class="nota-google"><span class="estrelas" aria-hidden="true">★★★★★</span> 4,9 no Google · 180 avaliações</p>
+      <div class="avaliacoes">
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>Corto aqui há dez anos. O Zé sabe exatamente o que quero sem eu ter de explicar.</blockquote>
+          <figcaption>— Rui M.</figcaption>
+        </figure>
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>A barba com toalha quente vale cada cêntimo. Ambiente top, boa música.</blockquote>
+          <figcaption>— Tiago S.</figcaption>
+        </figure>
+        <figure class="avaliacao">
+          <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+          <blockquote>Levei o meu filho pela primeira vez e saiu de lá todo vaidoso. Recomendo.</blockquote>
+          <figcaption>— Carla F.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== HORÁRIO E MORADA ===== -->
+    <section class="seccao seccao--info">
+      <div class="info">
+
+        <div id="horario" class="cartao">
+          <h2 class="titulo titulo--pequeno">Horário</h2>
+          <p class="estado" data-estado hidden></p>
+          <!-- Se mudares o horário aqui, muda também no JavaScript no fim da página -->
+          <table class="horario">
+            <tr><th scope="row">Segunda</th><td>Fechado</td></tr>
+            <tr><th scope="row">Terça a Sexta</th><td>09:30 – 19:30</td></tr>
+            <tr><th scope="row">Sábado</th><td>09:00 – 18:00</td></tr>
+            <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+          </table>
+          <p class="nota">Aceitamos clientes sem marcação, mas quem marca não espera.</p>
+        </div>
+
+        <div id="morada" class="cartao">
+          <h2 class="titulo titulo--pequeno">Onde estamos</h2>
+          <!-- 🗺️ MAPA: este bloco é só decorativo. Podes trocá-lo por um mapa do Google:
+               no Google Maps, "Partilhar" → "Incorporar um mapa" → copia o <iframe> para aqui. -->
+          <div class="mapa" aria-hidden="true"><span class="mapa__pino">📍</span></div>
+          <address>
+            Rua do Souto, 45<br>
+            4700-329 Braga
+          </address>
+          <!-- Link para o Google Maps: muda o texto depois de "query=" (espaços = +) -->
+          <a class="botao botao--contorno"
+             href="https://www.google.com/maps/search/?api=1&query=Rua+do+Souto+45+Braga"
+             target="_blank" rel="noopener">
+            Abrir no Google Maps
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="seccao contacto">
+      <h2 class="titulo">Bora lá?</h2>
+      <p>Manda mensagem com o dia e a hora que dá jeito. O Zé responde.</p>
+      <a class="botao botao--whatsapp botao--grande"
+         href="https://wa.me/351912345678?text=Ol%C3%A1%20Z%C3%A9!%20Queria%20marcar%20um%20corte."
+         target="_blank" rel="noopener">
+        Marcar pelo WhatsApp
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <!-- Instagram: troca "barbeariadoze_exemplo" pelo nome de utilizador real -->
+    <p class="rodape__social">
+      <a href="https://www.instagram.com/barbeariadoze_exemplo/" target="_blank" rel="noopener">Instagram @barbeariadoze</a>
+    </p>
+    <p>© 2026 Barbearia do Zé · Rua do Souto, 45, Braga</p>
+    <p class="rodape__nota">Site de exemplo com dados fictícios.</p>
+  </footer>
+
+  <!-- Botão de WhatsApp sempre visível no canto do ecrã -->
+  <a class="whatsapp-flutuante"
+     href="https://wa.me/351912345678?text=Ol%C3%A1%20Z%C3%A9!%20Queria%20marcar%20um%20corte."
+     target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg>
+  </a>
+
+  <!-- =========================================================
+       AVISO "ABERTO AGORA"
+       Vê a hora do telemóvel/computador de quem visita e diz se está aberto.
+       ✏️ HORÁRIO: muda aqui se mudares a tabela de horário.
+       0 = Domingo, 1 = Segunda ... 6 = Sábado. null = fechado nesse dia.
+       Se não quiseres este aviso, podes apagar este <script> inteiro.
+       ========================================================= -->
+  <script>
+    const HORARIO = {
+      0: null,                 // Domingo
+      1: null,                 // Segunda
+      2: ["09:30", "19:30"],   // Terça
+      3: ["09:30", "19:30"],   // Quarta
+      4: ["09:30", "19:30"],   // Quinta
+      5: ["09:30", "19:30"],   // Sexta
+      6: ["09:00", "18:00"]    // Sábado
+    };
+
+    (function () {
+      const agora = new Date();
+      const hoje = HORARIO[agora.getDay()];
+      const minutosAgora = agora.getHours() * 60 + agora.getMinutes();
+      const emMinutos = (hora) => { const [h, m] = hora.split(":"); return h * 60 + Number(m); };
+
+      let texto = "Fechado agora";
+      let aberto = false;
+      if (hoje) {
+        if (minutosAgora >= emMinutos(hoje[0]) && minutosAgora < emMinutos(hoje[1])) {
+          aberto = true;
+          texto = "Aberto agora · fecha às " + hoje[1];
+        } else if (minutosAgora < emMinutos(hoje[0])) {
+          texto = "Fechado · abre hoje às " + hoje[0];
+        }
+      }
+
+      document.querySelectorAll("[data-estado]").forEach((el) => {
+        el.textContent = texto;
+        el.classList.add(aberto ? "estado--aberto" : "estado--fechado");
+        el.hidden = false;
+      });
+    })();
+  </script>
+
+</body>
+</html>

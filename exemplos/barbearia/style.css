@@ -1,0 +1,308 @@
+/* =========================================================
+   BARBEARIA DO ZÉ — estilo próprio
+   Ambiente: escuro, clássico, dourado envelhecido.
+   Mobile first: base para telemóvel, @media para ecrãs maiores.
+   ========================================================= */
+
+/* ---------- CORES E LETRAS (muda aqui!) ---------- */
+:root {
+  --fundo: #141416;        /* quase preto */
+  --fundo-2: #1d1d21;      /* cartões */
+  --texto: #ece6da;        /* marfim */
+  --texto-suave: #a39e93;
+  --ouro: #d4a85a;         /* dourado, cor principal */
+  --vermelho: #b8322f;     /* vermelho do poste de barbeiro */
+  --whatsapp: #25d366;
+
+  --letra-titulos: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --letra-texto: "Lora", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulos);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.05;
+  margin: 0;
+}
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+
+/* ---------- VOLTAR AO SITE PRINCIPAL ---------- */
+.voltar {
+  background: #000;
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+  padding: .45rem 1.25rem;
+}
+.voltar a { color: var(--texto-suave); text-decoration: none; }
+.voltar a:hover { color: var(--ouro); }
+
+/* ---------- CABEÇALHO ---------- */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #2c2c31;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-family: var(--letra-titulos);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-decoration: none;
+  color: var(--ouro);
+}
+/* Pequeno "poste de barbeiro" feito com gradiente */
+.logo__poste {
+  width: 12px;
+  height: 30px;
+  border-radius: 6px;
+  border: 2px solid var(--ouro);
+  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 5px, #fff 5px 10px, #2a4c8f 10px 15px, #fff 15px 20px);
+}
+.menu { display: flex; gap: 1.25rem; font-family: var(--letra-titulos); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; }
+.menu a { text-decoration: none; color: var(--texto-suave); }
+.menu a:hover { color: var(--ouro); }
+
+/* ---------- BOTÕES ---------- */
+.botao {
+  display: inline-block;
+  padding: .9rem 1.5rem;
+  font-family: var(--letra-titulos);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background .2s, color .2s, transform .2s;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao--whatsapp { background: var(--whatsapp); color: #0b2b17; }
+.botao--whatsapp:hover { background: #1fb558; }
+.botao--contorno { border-color: var(--ouro); color: var(--ouro); }
+.botao--contorno:hover { background: var(--ouro); color: var(--fundo); }
+.botao--grande { font-size: 1.15rem; padding: 1.1rem 2rem; }
+
+/* ---------- TOPO ---------- */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem 1.25rem;
+  /* 📷 FOTO DO TOPO: para usar uma foto real, troca as duas linhas de "background" por:
+     background: linear-gradient(to top, rgba(20,20,22,.95), rgba(20,20,22,.3)),
+                 url("fotos/barbearia.jpg") center / cover;  */
+  background:
+    linear-gradient(to top, var(--fundo) 5%, rgba(20,20,22,.2) 70%),
+    repeating-linear-gradient(-45deg, rgba(212,168,90,.07) 0 22px, transparent 22px 44px),
+    radial-gradient(circle at 80% 20%, #3a2f22, var(--fundo) 65%);
+}
+.hero__conteudo { max-width: 640px; }
+.hero__desde {
+  color: var(--ouro);
+  font-style: italic;
+  margin-bottom: .75rem;
+}
+.hero h1 { font-size: clamp(2.6rem, 11vw, 5.2rem); font-weight: 700; margin-bottom: 1.25rem; }
+.hero h1 span { color: var(--ouro); }
+.hero__texto { color: var(--texto-suave); font-size: 1.1rem; max-width: 30em; margin-bottom: 1.75rem; }
+
+/* ---------- FAIXA DOURADA ---------- */
+.faixa {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: .9rem 1rem;
+  background: var(--ouro);
+  color: var(--fundo);
+  font-family: var(--letra-titulos);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+/* ---------- SECÇÕES ---------- */
+.seccao { padding: 4rem 1.25rem; max-width: 1100px; margin-inline: auto; }
+
+.titulo {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.titulo small { font-family: var(--letra-texto); text-transform: none; font-style: italic; color: var(--ouro); font-size: .55em; letter-spacing: 0; font-weight: 400; }
+.titulo--pequeno { font-size: 1.6rem; margin-bottom: 1.25rem; color: var(--ouro); }
+
+/* ---------- LISTA DE SERVIÇOS ---------- */
+.servicos { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1.5rem; }
+.servico__linha { display: flex; align-items: baseline; gap: .6rem; }
+.servico h3 { font-size: 1.2rem; font-weight: 500; }
+/* Pontinhos entre o nome e o preço, como num menu antigo */
+.servico__pontos { flex: 1; border-bottom: 2px dotted #4a4740; transform: translateY(-4px); min-width: 1.5rem; }
+.servico__preco { font-family: var(--letra-titulos); font-size: 1.3rem; color: var(--ouro); white-space: nowrap; }
+.servico p { color: var(--texto-suave); font-size: .95rem; margin: .25rem 0 0; }
+.servico--destaque { border-left: 3px solid var(--ouro); padding-left: 1rem; }
+
+/* ---------- GALERIA (espaços para fotos) ---------- */
+.galeria { display: grid; gap: 1rem; }
+.foto {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover; /* serve para quando trocares por <img> */
+  display: grid;
+  place-items: end start;
+  padding: 1rem;
+  border: 1px solid #2c2c31;
+  font-style: italic;
+  color: rgba(236,230,218,.6);
+  font-size: .9rem;
+}
+.foto--1 { background: linear-gradient(135deg, #2a2420, #4b3a28); }
+.foto--2 { background: repeating-linear-gradient(90deg, #1d1d21 0 18px, #24242a 18px 36px); }
+.foto--3 { background: radial-gradient(circle at 30% 30%, #5a4630, #1d1d21 70%); }
+
+/* ---------- AVISO "ABERTO AGORA" ---------- */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--letra-titulos);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .85rem;
+  padding: .3rem .8rem;
+  border: 1px solid currentColor;
+  margin-bottom: 1.25rem;
+}
+.estado[hidden] { display: none; }
+.estado::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+.estado--aberto { color: var(--whatsapp); }
+.estado--aberto::before { animation: piscar 1.6s ease-in-out infinite; }
+.estado--fechado { color: #e07a6f; }
+@keyframes piscar { 50% { opacity: .25; } }
+
+/* ---------- AVALIAÇÕES ---------- */
+.seccao--avaliacoes { padding-top: 0; }
+.seccao--avaliacoes .titulo { margin-bottom: .5rem; }
+.nota-google { color: var(--texto-suave); margin-bottom: 2rem; }
+.estrelas { color: var(--ouro); letter-spacing: .15em; }
+.avaliacoes { display: grid; gap: 1rem; }
+.avaliacao {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--fundo-2);
+  border: 1px solid #2c2c31;
+}
+.avaliacao blockquote { margin: .75rem 0 1rem; font-style: italic; font-size: 1.05rem; }
+.avaliacao figcaption { font-family: var(--letra-titulos); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; color: var(--ouro); }
+
+/* ---------- HORÁRIO E MORADA ---------- */
+.seccao--info { padding-top: 0; }
+.info { display: grid; gap: 1.5rem; }
+.cartao {
+  background: var(--fundo-2);
+  border: 1px solid #2c2c31;
+  border-top: 4px solid var(--ouro);
+  padding: 2rem 1.5rem;
+}
+.horario { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.horario th, .horario td { padding: .7rem 0; border-bottom: 1px solid #2c2c31; }
+.horario th { text-align: left; font-weight: 400; color: var(--texto-suave); }
+.horario td { text-align: right; font-family: var(--letra-titulos); letter-spacing: .05em; }
+.nota { font-size: .9rem; font-style: italic; color: var(--texto-suave); margin: 0; }
+
+.mapa {
+  height: 150px;
+  margin-bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(90deg, transparent 48%, #3a3a40 48% 52%, transparent 52%),
+    linear-gradient(0deg, transparent 30%, #3a3a40 30% 34%, transparent 34%),
+    linear-gradient(20deg, transparent 60%, #33333a 60% 63%, transparent 63%),
+    #232328;
+}
+.mapa__pino { font-size: 2rem; }
+address { font-style: normal; font-size: 1.15rem; margin-bottom: 1.5rem; }
+
+/* ---------- CONTACTO ---------- */
+.contacto { text-align: center; }
+.contacto .titulo { justify-content: center; font-size: clamp(2.5rem, 10vw, 4rem); margin-bottom: 1rem; }
+.contacto p { color: var(--texto-suave); margin-bottom: 2rem; }
+
+/* ---------- RODAPÉ ---------- */
+.rodape {
+  text-align: center;
+  padding: 2rem 1.25rem 6rem; /* espaço extra em baixo por causa do botão flutuante */
+  border-top: 1px solid #2c2c31;
+  color: var(--texto-suave);
+  font-size: .9rem;
+}
+.rodape p { margin: 0; }
+.rodape__social { margin-bottom: .75rem !important; }
+.rodape__social a { color: var(--ouro); font-family: var(--letra-titulos); text-transform: uppercase; letter-spacing: .1em; text-decoration: none; }
+.rodape__social a:hover { text-decoration: underline; }
+.rodape__nota { font-size: .8rem; opacity: .7; margin-top: .25rem !important; }
+
+/* ---------- BOTÃO FLUTUANTE DE WHATSAPP ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--whatsapp);
+  box-shadow: 0 6px 20px rgba(0,0,0,.45);
+  z-index: 20;
+}
+.whatsapp-flutuante svg { width: 30px; height: 30px; fill: #fff; }
+
+/* =========================================================
+   ECRÃS MAIORES
+   ========================================================= */
+@media (min-width: 700px) {
+  .cabecalho { padding-inline: 2.5rem; }
+  .hero { padding: 4rem 2.5rem; }
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .info { grid-template-columns: 1fr 1fr; }
+  .avaliacoes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .servicos { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+  .hero { padding-inline: max(2.5rem, calc((100% - 1100px) / 2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .botao { transition: none; }
+  .estado--aberto::before { animation: none; }
+}

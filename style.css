@@ -1,0 +1,491 @@
+/* =========================================================
+   ESTILO DO SITE PRINCIPAL
+   Mobile first: as regras base são para telemóvel.
+   As regras dentro de "@media (min-width: ...)" são para
+   ecrãs maiores (tablet e computador).
+   ========================================================= */
+
+/* ---------- 1. CORES E LETRAS (muda aqui!) ---------- */
+:root {
+  --fundo: #f7f1e6;          /* creme, fundo geral */
+  --fundo-alt: #efe4d0;      /* creme mais escuro, secções alternadas */
+  --tinta: #1f2a24;          /* verde quase preto, texto */
+  --tinta-suave: #55615a;    /* texto secundário */
+  --destaque: #ff6b35;       /* laranja, cor de destaque */
+  --whatsapp: #1fae5b;       /* verde dos botões de WhatsApp */
+  --whatsapp-escuro: #168a47;
+  --branco: #fffdf8;
+
+  --letra-titulos: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --letra-texto: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --raio: 18px;              /* arredondamento dos cantos */
+  --sombra: 6px 6px 0 var(--tinta); /* sombra "recortada", dá personalidade */
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--letra-titulos);
+  line-height: 1.08;
+  margin: 0 0 .5em;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.3rem, 8vw, 4.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+
+p { margin: 0 0 1rem; }
+
+a { color: inherit; }
+
+/* Contorno visível quando se navega com o teclado */
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+.contentor {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+.contentor--estreito { width: min(720px, 100% - 2.5rem); }
+
+/* Pequeno texto por cima dos títulos */
+.etiqueta {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--destaque);
+  margin-bottom: .75rem;
+}
+
+/* ---------- 3. BOTÕES ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1.4rem;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.botao:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--tinta); }
+.botao:active { transform: translate(0, 0); box-shadow: none; }
+
+.botao--whatsapp { background: var(--whatsapp); color: #fff; }
+.botao--whatsapp:hover { background: var(--whatsapp-escuro); }
+
+.botao--escuro { background: var(--tinta); color: var(--branco); }
+
+.botao--grande { font-size: 1.1rem; padding: 1rem 1.6rem; }
+.botao--pequeno { padding: .5rem 1rem; font-size: .9rem; }
+
+.icone { width: 1.4em; height: 1.4em; fill: currentColor; flex-shrink: 0; }
+
+/* ---------- 4. CABEÇALHO ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 241, 230, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--tinta);
+}
+.cabecalho__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .75rem;
+}
+.logo {
+  font-family: var(--letra-titulos);
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+.logo__ponto { color: var(--destaque); }
+
+/* No telemóvel o menu fica escondido (só o logótipo e o WhatsApp) */
+.menu { display: none; }
+.menu a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: .25rem 0;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover { border-color: var(--destaque); }
+
+/* ---------- 5. TOPO (HERO) ---------- */
+.hero { padding-block: 3rem 4rem; overflow: hidden; }
+.hero__grelha { display: grid; gap: 3rem; align-items: center; }
+
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, #ffc94d 62%); /* "marcador amarelo" */
+}
+.hero__sub { font-size: 1.15rem; color: var(--tinta-suave); max-width: 34em; margin-bottom: 1.75rem; }
+.hero__nota { font-size: .9rem; color: var(--tinta-suave); margin-top: .9rem; }
+
+/* Telemóvel desenhado em CSS */
+.hero__ilustracao { position: relative; justify-self: center; }
+.telemovel {
+  width: 230px;
+  padding: 12px;
+  background: var(--tinta);
+  border-radius: 34px;
+  box-shadow: 12px 12px 0 var(--destaque);
+  transform: rotate(4deg);
+}
+.telemovel__ecra {
+  background: var(--branco);
+  border-radius: 24px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.tm-bloco--topo {
+  height: 110px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff6b35, #ffc94d);
+}
+.tm-linha { height: 10px; width: 70%; border-radius: 99px; background: #e2d8c6; }
+.tm-linha--longa { width: 90%; height: 14px; background: var(--tinta); }
+.tm-linha--curta { width: 45%; }
+.tm-botao { height: 30px; width: 65%; border-radius: 99px; background: var(--whatsapp); }
+.tm-cartoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tm-cartoes span { height: 60px; border-radius: 10px; background: #2b3a32; }
+.tm-cartoes span + span { background: #c8794a; }
+
+.autocolante {
+  position: absolute;
+  bottom: 18px;
+  left: -40px;
+  background: #ffc94d;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  font-family: var(--letra-titulos);
+  font-weight: 700;
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
+
+/* ---------- 6. SECÇÕES ---------- */
+.seccao { padding-block: 4.5rem; }
+.seccao--cor { background: var(--fundo-alt); border-block: 2px solid var(--tinta); }
+.seccao__intro { color: var(--tinta-suave); max-width: 36em; margin-bottom: 2.5rem; }
+
+/* ---------- 7. CARTÕES DE EXEMPLOS ---------- */
+.cartoes { display: grid; gap: 2rem; }
+
+.cartao {
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cartao__corpo { padding: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.cartao__corpo p { color: var(--tinta-suave); flex: 1; }
+
+/* Espaço para imagem (com gradiente). Troca por <img> quando tiveres capturas reais. */
+.cartao__imagem {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid var(--tinta);
+  text-align: center;
+}
+.cartao__imagem span { font-size: 1.9rem; line-height: 1; }
+
+.cartao__imagem--barbearia {
+  background:
+    repeating-linear-gradient(-45deg, rgba(200,160,90,.18) 0 14px, transparent 14px 28px),
+    #17171a;
+  color: #d9b26f;
+}
+.cartao__imagem--barbearia span { font-family: "Oswald", Impact, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+
+.cartao__imagem--cafe {
+  background: radial-gradient(circle at 30% 30%, #f3d9b1, #c8794a 70%);
+  color: #3b2418;
+}
+.cartao__imagem--cafe span { font-family: Georgia, serif; font-style: italic; font-weight: 700; }
+
+/* ---------- 8. PASSOS ---------- */
+.passos {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.passo {
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  padding: 1.75rem 1.5rem 1.25rem;
+}
+.passo p { color: var(--tinta-suave); }
+.passo__numero {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--destaque);
+  border: 2px solid var(--tinta);
+  font-family: var(--letra-titulos);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+/* ---------- 9. PREÇO ---------- */
+.preco {
+  margin-top: 2rem;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 2rem 1.5rem;
+}
+.preco__antes { margin: 0; font-weight: 700; color: var(--tinta-suave); }
+.preco__valor {
+  font-family: var(--letra-titulos);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 15vw, 5.5rem);
+  line-height: 1;
+  margin: .2rem 0 .75rem;
+}
+.preco__valor span { color: var(--destaque); margin-left: .1em; }
+.preco__descricao { color: var(--tinta-suave); }
+
+.preco__lista { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .7rem; }
+.preco__lista li { position: relative; padding-left: 2rem; }
+.preco__lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: .1em;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.preco__extra { font-size: .9rem; color: var(--tinta-suave); margin: 0; border-top: 2px dashed #e2d8c6; padding-top: 1rem; }
+
+/* Esconde do ecrã, mas os leitores de ecrã (acessibilidade) continuam a ler */
+.visualmente-escondido {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 9a. VANTAGENS ---------- */
+
+.vantagem__icone svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.seccao--compacta { padding-block: 0 4.5rem; }
+.vantagens { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.vantagem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.25rem;
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+.vantagem__icone {
+  grid-row: span 2;
+  width: 3rem; height: 3rem;
+  display: grid; place-items: center;
+  font-size: 1.4rem;
+  border-radius: 14px;
+  background: #ffe9a8;
+}
+.vantagem h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+.vantagem p { margin: 0; color: var(--tinta-suave); font-size: .95rem; }
+
+/* ---------- 9b. SOBRE MIM ---------- */
+.sobre { display: grid; gap: 2.5rem; align-items: center; }
+.sobre__foto {
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover; /* serve para quando trocares por <img> */
+  justify-self: center;
+  border: 2px solid var(--tinta);
+  border-radius: 200px 200px var(--raio) var(--raio);
+  box-shadow: 10px 10px 0 #ffc94d;
+  background:
+    radial-gradient(circle at 50% 38%, #ffd9c4 0 17%, transparent 17.5%),
+    radial-gradient(ellipse at 50% 95%, #2b3a32 0 38%, transparent 38.5%),
+    linear-gradient(160deg, #ffb38a, var(--destaque));
+  display: grid;
+  place-items: end center;
+  padding-bottom: 1rem;
+}
+.sobre__foto span {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--branco);
+  background: rgba(31,42,36,.7);
+  padding: .2rem .7rem;
+  border-radius: 99px;
+}
+.sobre__texto p:not(.etiqueta) { color: var(--tinta-suave); }
+
+/* ---------- 9c. OPINIÕES ---------- */
+.opinioes { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.opiniao {
+  margin: 0;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: var(--raio);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.opiniao blockquote {
+  margin: 0;
+  font-family: var(--letra-titulos);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.opiniao figcaption { display: flex; align-items: center; gap: .8rem; font-size: .9rem; color: var(--tinta-suave); line-height: 1.4; }
+.opiniao figcaption strong { color: var(--tinta); }
+.opiniao__avatar {
+  flex-shrink: 0;
+  width: 2.75rem; height: 2.75rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--tinta);
+  background: var(--destaque);
+  font-family: var(--letra-titulos);
+  font-weight: 800;
+  color: var(--tinta);
+}
+
+/* ---------- 9d. PERGUNTAS FREQUENTES ---------- */
+.perguntas { margin-top: 2rem; display: grid; gap: .75rem; }
+.perguntas details {
+  background: var(--branco);
+  border: 2px solid var(--tinta);
+  border-radius: 14px;
+  padding: 0 1.25rem;
+}
+.perguntas summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  font-weight: 700;
+}
+.perguntas summary::-webkit-details-marker { display: none; }
+/* o "+" que roda para "×" quando a pergunta abre */
+.perguntas summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 1.8rem; height: 1.8rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--fundo-alt);
+  font-size: 1.3rem;
+  transition: transform .2s;
+}
+.perguntas details[open] summary::after { transform: rotate(45deg); background: #ffc94d; }
+.perguntas details p { color: var(--tinta-suave); margin: 0 0 1.25rem; }
+
+/* ---------- 10. CONTACTO ---------- */
+.contacto { padding-block: 1rem 4.5rem; }
+.contacto__caixa {
+  background: var(--tinta);
+  color: var(--branco);
+  border-radius: calc(var(--raio) * 1.5);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.contacto__caixa p { color: #c9d1cb; margin-bottom: 2rem; }
+.contacto .botao { border-color: var(--branco); }
+.contacto .botao:hover { box-shadow: 4px 4px 0 var(--destaque); }
+
+/* ---------- 11. RODAPÉ ---------- */
+.rodape { padding-block: 2rem; border-top: 2px solid var(--tinta); font-size: .9rem; color: var(--tinta-suave); text-align: center; }
+.rodape p { margin: 0; }
+
+/* =========================================================
+   ECRÃS MAIORES
+   ========================================================= */
+
+/* Tablet (a partir de 700px de largura) */
+@media (min-width: 700px) {
+  .cartoes { grid-template-columns: 1fr 1fr; }
+  .passos { grid-template-columns: repeat(3, 1fr); }
+  .vantagens { grid-template-columns: 1fr 1fr; }
+  .opinioes { grid-template-columns: 1fr 1fr; }
+  .preco { padding: 2.5rem 3rem; }
+  .preco__lista { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .contacto__caixa { padding: 4rem 3rem; }
+}
+
+/* Computador (a partir de 960px de largura) */
+@media (min-width: 960px) {
+  .menu { display: flex; gap: 2rem; }
+  .hero { padding-block: 5rem 6rem; }
+  .hero__grelha { grid-template-columns: 1.4fr 1fr; }
+  .telemovel { width: 270px; }
+  .vantagens { grid-template-columns: repeat(4, 1fr); }
+  .vantagem { grid-template-columns: 1fr; }
+  .vantagem__icone { grid-row: auto; margin-bottom: 1rem; }
+  .sobre { grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+}
+
+/* Para quem prefere menos animações */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .botao { transition: none; }
+}

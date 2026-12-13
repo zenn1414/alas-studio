@@ -1,0 +1,297 @@
+/* =========================================================
+   CAFÉ CENTRAL — estilo próprio
+   Ambiente: claro, quente, acolhedor (creme, terracota, café).
+   Mobile first: base para telemóvel, @media para ecrãs maiores.
+   ========================================================= */
+
+/* ---------- CORES E LETRAS (muda aqui!) ---------- */
+:root {
+  --fundo: #fbf5ec;          /* creme de leite */
+  --papel: #fffaf2;          /* cartões */
+  --cafe: #3b2418;           /* castanho café, texto */
+  --cafe-suave: #7a5d4d;
+  --terracota: #c8603a;      /* cor principal */
+  --mostarda: #e9b44c;
+  --salvia: #8fa98a;         /* verde suave */
+  --whatsapp: #25d366;
+
+  --letra-titulos: "Fraunces", Georgia, "Times New Roman", serif;
+  --letra-texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --raio: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--cafe);
+  font-family: var(--letra-texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--letra-titulos); line-height: 1.1; margin: 0; }
+h1 em, h2 em, .logo em { font-style: italic; font-weight: 500; color: var(--terracota); }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+
+/* ---------- VOLTAR AO SITE PRINCIPAL ---------- */
+.voltar { background: var(--cafe); padding: .45rem 1.25rem; font-size: .8rem; }
+.voltar a { color: #e8d9c8; text-decoration: none; }
+.voltar a:hover { color: #fff; }
+
+/* ---------- CABEÇALHO ---------- */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+}
+.logo { font-family: var(--letra-titulos); font-weight: 800; font-size: 1.6rem; text-decoration: none; }
+.menu-nav { display: flex; gap: 1.25rem; font-weight: 600; font-size: .95rem; }
+.menu-nav a { text-decoration: none; }
+.menu-nav a:hover { color: var(--terracota); }
+
+/* ---------- BOTÕES ---------- */
+.botao {
+  display: inline-block;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: transform .2s, background .2s, color .2s;
+}
+.botao:hover { transform: translateY(-2px); }
+.botao--whatsapp { background: var(--whatsapp); color: #08331a; }
+.botao--whatsapp:hover { background: #1fbe5a; }
+.botao--linha { border-color: var(--cafe); }
+.botao--linha:hover { background: var(--cafe); color: var(--fundo); }
+.botao--grande { font-size: 1.15rem; padding: 1.05rem 2rem; }
+
+/* ---------- TOPO ---------- */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding: 1.5rem 1.25rem 4rem;
+  max-width: 1150px;
+  margin-inline: auto;
+  align-items: center;
+}
+.hero__selo {
+  display: inline-block;
+  background: var(--mostarda);
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .85rem;
+  margin-bottom: 1.25rem;
+}
+.hero h1 { font-size: clamp(2.5rem, 10vw, 4.6rem); font-weight: 800; margin-bottom: 1.25rem; letter-spacing: -.02em; }
+.hero__texto > p:not(.hero__selo) { font-size: 1.15rem; color: var(--cafe-suave); max-width: 30em; }
+.hero__botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+/* Espaço para a foto: forma de "arco" com uma chávena desenhada em CSS */
+.hero__imagem {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  object-fit: cover; /* serve para quando trocares por <img> */
+  border-radius: 999px 999px var(--raio) var(--raio);
+  background:
+    radial-gradient(circle at 50% 110%, var(--mostarda) 0 35%, transparent 36%),
+    linear-gradient(160deg, #e99a74, var(--terracota));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.chavena { position: relative; width: 160px; height: 170px; margin-top: 30px; }
+.chavena__copo {
+  position: absolute;
+  bottom: 22px;
+  left: 20px;
+  width: 110px;
+  height: 85px;
+  background: var(--papel);
+  border-radius: 0 0 55px 55px;
+}
+/* asa da chávena */
+.chavena__copo::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  top: 14px;
+  width: 30px;
+  height: 34px;
+  border: 10px solid var(--papel);
+  border-radius: 50%;
+}
+.chavena__pires {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 160px;
+  height: 20px;
+  background: var(--papel);
+  border-radius: 50%;
+  box-shadow: 0 8px 0 rgba(59,36,24,.15);
+}
+.chavena__vapor { position: absolute; top: 0; left: 45px; display: flex; gap: 14px; }
+.chavena__vapor span {
+  width: 8px;
+  height: 46px;
+  border-radius: 99px;
+  background: rgba(255,250,242,.7);
+  animation: vapor 3s ease-in-out infinite;
+}
+.chavena__vapor span:nth-child(2) { animation-delay: .6s; height: 56px; margin-top: -10px; }
+.chavena__vapor span:nth-child(3) { animation-delay: 1.2s; }
+@keyframes vapor {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: .8; }
+  50% { transform: translateY(-8px) scaleY(1.1); opacity: .35; }
+}
+
+/* ---------- SECÇÕES ---------- */
+.seccao { padding: 4rem 1.25rem; max-width: 1150px; margin-inline: auto; }
+.titulo { font-size: clamp(2.1rem, 7vw, 3.2rem); font-weight: 800; text-align: center; }
+.titulo__sub { text-align: center; color: var(--cafe-suave); margin: .5rem 0 2.5rem; }
+.titulo--pequeno { font-size: 1.8rem; text-align: left; margin-bottom: 1.25rem; }
+
+/* ---------- MENU ---------- */
+#menu { background: var(--cafe); color: var(--fundo); max-width: none; border-radius: var(--raio) var(--raio) 0 0; }
+#menu .titulo__sub { color: #cdb8a6; }
+.menu-grelha { display: grid; gap: 1.5rem; max-width: 1100px; margin-inline: auto; }
+
+.categoria {
+  background: var(--papel);
+  color: var(--cafe);
+  border-radius: var(--raio);
+  padding: 1.75rem 1.5rem;
+}
+.categoria h3 {
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--terracota);
+  margin-bottom: 1rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px dashed #ead9c4;
+}
+.categoria ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+.categoria li { display: flex; justify-content: space-between; gap: 1rem; }
+.categoria b { white-space: nowrap; font-weight: 800; }
+.categoria--destaque { background: var(--mostarda); }
+.categoria--destaque h3 { color: var(--cafe); border-color: rgba(59,36,24,.25); }
+.categoria__nota { font-size: .85rem; margin: 1rem 0 0; font-style: italic; }
+
+/* ---------- AVISO "ABERTO AGORA" ---------- */
+.estado {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 800;
+  font-size: .9rem;
+  padding: .3rem .9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+.estado[hidden] { display: none; }
+.estado::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+.estado--aberto { background: #dcefd6; color: #2f6b2a; }
+.estado--aberto::before { animation: piscar 1.6s ease-in-out infinite; }
+.estado--fechado { background: #f6dcd2; color: #9a3d1f; }
+@keyframes piscar { 50% { opacity: .25; } }
+
+/* ---------- AVALIAÇÕES ---------- */
+.avaliacoes-seccao { padding-bottom: 1rem; }
+.estrelas { color: var(--mostarda); letter-spacing: .1em; }
+.avaliacoes { display: grid; gap: 1.25rem; max-width: 1100px; margin-inline: auto; }
+.avaliacao {
+  margin: 0;
+  padding: 1.75rem 1.5rem;
+  background: var(--papel);
+  border: 2px solid #ead9c4;
+  border-radius: var(--raio);
+}
+.avaliacao:nth-child(2) { background: #f3e3d0; }
+.avaliacao blockquote { margin: .75rem 0 1rem; font-family: var(--letra-titulos); font-size: 1.15rem; line-height: 1.4; }
+.avaliacao figcaption { font-weight: 800; color: var(--terracota); }
+
+/* ---------- HORÁRIO E MORADA ---------- */
+.visita { display: grid; gap: 1.5rem; }
+.visita__cartao {
+  background: var(--papel);
+  border: 2px solid #ead9c4;
+  border-radius: var(--raio);
+  padding: 2rem 1.5rem;
+}
+.horario { margin: 0; display: grid; gap: .1rem; }
+.horario div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #ead9c4; }
+.horario dt { color: var(--cafe-suave); }
+.horario dd { margin: 0; font-weight: 800; }
+address { font-style: normal; font-size: 1.2rem; font-family: var(--letra-titulos); margin-bottom: 1.5rem; }
+
+/* ---------- CONTACTO ---------- */
+.contacto {
+  margin: 0 1.25rem 3rem;
+  padding: 3rem 1.5rem;
+  border-radius: var(--raio);
+  background: var(--salvia);
+  text-align: center;
+}
+.contacto h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin-bottom: 1rem; }
+.contacto p { max-width: 32em; margin: 0 auto 2rem; }
+
+/* ---------- RODAPÉ ---------- */
+.rodape { text-align: center; padding: 1.5rem 1.25rem 6rem; color: var(--cafe-suave); font-size: .9rem; }
+.rodape p { margin: 0; }
+.rodape__social { margin-bottom: .75rem !important; }
+.rodape__social a { color: var(--terracota); font-weight: 800; }
+.rodape__nota { font-size: .8rem; opacity: .75; margin-top: .25rem !important; }
+
+/* ---------- BOTÃO FLUTUANTE DE WHATSAPP ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--whatsapp);
+  box-shadow: 0 6px 18px rgba(59,36,24,.35);
+  z-index: 20;
+}
+.whatsapp-flutuante svg { width: 30px; height: 30px; fill: #fff; }
+
+/* =========================================================
+   ECRÃS MAIORES
+   ========================================================= */
+@media (min-width: 700px) {
+  .cabecalho { padding-inline: 2.5rem; }
+  .menu-grelha { grid-template-columns: 1fr 1fr; }
+  .visita { grid-template-columns: 1fr 1fr; }
+  .contacto { margin-inline: auto; max-width: 1100px; padding: 4rem 3rem; }
+}
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 1.2fr 1fr; padding-top: 3rem; padding-inline: 2.5rem; }
+  .menu-grelha { grid-template-columns: repeat(3, 1fr); }
+  .avaliacoes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .botao { transition: none; }
+  .chavena__vapor span { animation: none; }
+  .estado--aberto::before { animation: none; }
+}
