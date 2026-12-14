@@ -198,8 +198,9 @@
         <div class="preco">
           <!-- PROMOÇÃO: o desconto aparece sozinho até à data em data-fim e desaparece depois (volta aos 139€).
                Para mudar o fim, altera data-fim (hora de Portugal no inverno = UTC). -->
+          <p class="preco__desconto" data-promo hidden>−29%</p>
           <p class="preco__antes">a partir de</p>
-          <p class="preco__valor" data-fim="2026-12-18T00:00:00Z"><s class="preco__riscado" data-promo hidden><span class="visualmente-escondido">Antes </span>139€</s><span class="preco__numero" data-preco-promo="99">139</span><span>€</span><em class="preco__desconto" data-promo hidden>−29%</em></p>
+          <p class="preco__valor" data-fim="2026-12-18T00:00:00Z"><s class="preco__riscado" data-promo hidden><span class="visualmente-escondido">Antes </span>139€</s><span class="preco__numero" data-preco-promo="99">139</span><span>€</span></p>
           <p class="preco__descricao">Pagamento único pelo site. Sem mensalidades escondidas.</p>
 
           <ul class="preco__lista">
@@ -283,7 +284,6 @@
       document.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = false; });
       var num = document.querySelector('.preco__numero');
       num.textContent = num.getAttribute('data-preco-promo');
-      caixa.classList.add('em-promo');
     })();
 
     // Navegação interna sem "#secção" no endereço
