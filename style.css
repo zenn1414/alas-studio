@@ -287,7 +287,8 @@ a { color: inherit; }
 .preco__descricao { color: var(--tinta-suave); }
 
 /* Promoção: preço antigo riscado + selo de desconto */
-.preco__riscado[hidden], .preco__desconto[hidden] { display: none; }
+.preco__valor [hidden] { display: none !important; }
+.preco__valor { white-space: nowrap; }
 .preco__valor .preco__numero { color: inherit; margin-left: 0; }
 .preco__riscado {
   position: relative;
@@ -310,21 +311,21 @@ a { color: inherit; }
   border-radius: 2px;
   transform: rotate(-12deg);
 }
-.preco { position: relative; }
-.preco__desconto {                 /* autocolante no canto do cartão */
-  position: absolute;
-  top: -1rem;
-  right: 1.25rem;
-  margin: 0;
+.preco__valor .preco__desconto {   /* selo junto ao preço final */
+  display: inline-block;
+  font-family: var(--letra-texto);
+  font-size: max(.8rem, .2em);
   font-weight: 700;
-  font-size: 1.05rem;
+  line-height: 1;
   color: var(--branco);
   background: var(--destaque);
   border: 2px solid var(--tinta);
   border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--tinta);
-  padding: .3rem .9rem;
-  transform: rotate(4deg);
+  box-shadow: 2px 2px 0 var(--tinta);
+  padding: .3em .55em;
+  margin-left: .25em;
+  vertical-align: top;
+  transform: rotate(-4deg);
 }
 .preco__riscado {
   font-size: .4em;
