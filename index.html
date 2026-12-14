@@ -196,16 +196,10 @@
         <h2>Um preço claro, sem surpresas.</h2>
 
         <div class="preco">
-          <!-- PROMOÇÃO DE LANÇAMENTO
-               Aparece sozinha até à data em data-fim e desaparece depois.
-               Para mudar o fim, altera data-fim (formato AAAA-MM-DDTHH:MM, hora de Portugal no inverno = UTC). -->
-          <div class="promo" data-promo data-fim="2026-12-18T00:00:00Z" hidden>
-            <p class="promo__selo">Promoção de lançamento</p>
-            <p class="promo__texto">Só para os <strong>3 primeiros clientes</strong>, em troca de um testemunho e autorização para mostrar o site no meu portfólio. Válida até <strong>17 de dezembro</strong>.</p>
-          </div>
-
+          <!-- PROMOÇÃO: o desconto aparece sozinho até à data em data-fim e desaparece depois (volta aos 139€).
+               Para mudar o fim, altera data-fim (hora de Portugal no inverno = UTC). -->
           <p class="preco__antes">a partir de</p>
-          <p class="preco__valor"><s class="preco__riscado" data-promo hidden>139€</s><span class="preco__numero" data-preco-normal="139" data-preco-promo="99">139</span><span>€</span></p>
+          <p class="preco__valor" data-fim="2026-12-18T00:00:00Z"><s class="preco__riscado" data-promo hidden><span class="visualmente-escondido">Antes </span>139€</s><span class="preco__numero" data-preco-promo="99">139</span><span>€</span><em class="preco__desconto" data-promo hidden>−29%</em></p>
           <p class="preco__descricao">Pagamento único pelo site. Sem mensalidades escondidas.</p>
 
           <ul class="preco__lista">
@@ -283,12 +277,13 @@
   <script>
     // Promoção de lançamento: mostra 99€ até à data de fim, depois volta sozinho a 139€
     (function () {
-      var caixa = document.querySelector('.promo[data-fim]');
+      var caixa = document.querySelector('.preco__valor[data-fim]');
       if (!caixa) return;
       if (new Date() >= new Date(caixa.getAttribute('data-fim'))) return;
       document.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = false; });
       var num = document.querySelector('.preco__numero');
       num.textContent = num.getAttribute('data-preco-promo');
+      caixa.classList.add('em-promo');
     })();
 
     // Navegação interna sem "#secção" no endereço

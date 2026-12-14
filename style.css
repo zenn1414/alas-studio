@@ -286,29 +286,47 @@ a { color: inherit; }
 .preco__valor span { color: var(--destaque); margin-left: .1em; }
 .preco__descricao { color: var(--tinta-suave); }
 
-/* Promoção de lançamento */
-.promo {
-  background: #fff1e9;
-  border: 2px dashed var(--destaque);
-  border-radius: 12px;
-  padding: .9rem 1rem;
-  margin-bottom: 1.25rem;
-}
-.promo[hidden], .preco__riscado[hidden] { display: none; }
-.promo__selo {
-  display: inline-block;
-  margin: 0 0 .4rem;
-  background: var(--destaque);
-  color: #fff;
-  font-weight: 700;
-  font-size: .85rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  padding: .2rem .6rem;
-  border-radius: 999px;
-}
-.promo__texto { margin: 0; font-size: .95rem; }
+/* Promoção: preço antigo riscado + selo de desconto */
+.preco__riscado[hidden], .preco__desconto[hidden] { display: none; }
 .preco__valor .preco__numero { color: inherit; margin-left: 0; }
+.preco__valor.em-promo .preco__numero { color: var(--destaque); }
+.preco__riscado {
+  position: relative;
+  display: inline-block;
+  font-size: .42em;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  margin-right: .35em;
+  vertical-align: .55em;
+}
+.preco__riscado::after {           /* traço diagonal por cima do preço antigo */
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 50%;
+  height: .12em;
+  background: var(--tinta);
+  border-radius: 2px;
+  transform: rotate(-12deg);
+}
+.preco__desconto {
+  display: inline-block;
+  font-family: var(--letra-texto);
+  font-style: normal;
+  font-size: .22em;
+  font-weight: 700;
+  color: var(--tinta);
+  background: #ffd23f;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--tinta);
+  padding: .2em .6em;
+  margin-left: .5em;
+  vertical-align: .9em;
+  transform: rotate(-6deg);
+}
 .preco__riscado {
   font-size: .4em;
   color: var(--tinta-suave);
