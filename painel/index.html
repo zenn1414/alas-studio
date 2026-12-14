@@ -183,11 +183,28 @@ document.querySelectorAll("[data-dias]").forEach((b) => b.addEventListener("clic
 }));
 
 /* ---------- Ir buscar dados ao GoatCounter ---------- */
-async function api(caminho, params) {
+// O GoatCounter aceita no máximo 4 pedidos por segundo, e o browser faz
+// 2 por cada consulta (uma "verificação" + o pedido em si). Por isso
+// esperamos um pouco entre consultas e tentamos outra vez se for recusado.
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+let ultimoPedido = 0;
+
+async function api(caminho, params, tentativa = 1) {
+  const espera = ultimoPedido + 700 - Date.now();
+  if (espera > 0) await pausa(espera);
+  ultimoPedido = Date.now();
+
   const url = new URL(`https://${config.site}.goatcounter.com/api/v0/${caminho}`);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-  const r = await fetch(url, { headers: { Authorization: `Bearer ${config.token}` } });
-  if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 1200)); return api(caminho, params); }
+  let r;
+  try {
+    r = await fetch(url, { headers: { Authorization: `Bearer ${config.token}` } });
+  } catch (e) {
+    // "Failed to fetch": normalmente é o limite de pedidos; tenta de novo
+    if (tentativa < 4) { await pausa(1500 * tentativa); return api(caminho, params, tentativa + 1); }
+    throw e;
+  }
+  if (r.status === 429 && tentativa < 4) { await pausa(1500 * tentativa); return api(caminho, params, tentativa + 1); }
   if (!r.ok) throw new Error(`GoatCounter respondeu ${r.status}`);
   return r.json();
 }
@@ -208,7 +225,7 @@ async function carregar() {
   $("periodo-texto").textContent = `${fmtDia(diaISO(inicio))} – ${fmtDia(diaISO(new Date()))}`;
 
   try {
-    // Um pedido de cada vez (o GoatCounter aceita no máximo 4 por segundo)
+    // Um pedido de cada vez (ver a função api acima)
     const total = await api("stats/total", p);
     const paginas = await api("stats/hits", { ...p, limit: 15 });
     const origens = await api("stats/toprefs", { ...p, limit: 15 });
