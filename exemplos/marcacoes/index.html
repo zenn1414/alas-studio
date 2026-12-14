@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5e54">
+  <title>Assistente de marcações · Demonstração ALAS Studio</title>
+  <meta name="description" content="Demonstração: um assistente que faz marcações sozinho, 24 horas por dia, para uma barbearia fictícia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       DEMONSTRAÇÃO DE ASSISTENTE DE MARCAÇÕES
+       Tudo aqui é fictício e funciona só no telemóvel/computador de
+       quem abre a página (as marcações ficam guardadas no próprio
+       navegador, com localStorage). Não há servidor nem custos.
+
+       ✏️ Para mudar serviços, preços, horário ou textos, vai à
+       secção "CONFIGURAÇÃO" no ficheiro app.js.
+       ========================================================= -->
+
+  <div class="app">
+
+    <!-- Aviso de que é uma demonstração -->
+    <div class="faixa-demo">
+      <a href="../../" class="faixa-demo__voltar">← ALAS Studio</a>
+      <span>Demonstração · negócio fictício</span>
+    </div>
+
+    <!-- Separadores: vista do cliente / vista do dono -->
+    <nav class="separadores" role="tablist" aria-label="Escolher vista">
+      <button class="separador ativo" role="tab" aria-selected="true" data-vista="cliente">
+        💬 O que o cliente vê
+      </button>
+      <button class="separador" role="tab" aria-selected="false" data-vista="dono">
+        📋 O que o dono vê <span class="contador" data-contador hidden>0</span>
+      </button>
+    </nav>
+
+    <!-- ===== VISTA DO CLIENTE (conversa) ===== -->
+    <section class="vista vista--cliente ativa" data-vista-conteudo="cliente" aria-label="Conversa com o assistente">
+      <header class="conversa-topo">
+        <div class="avatar" aria-hidden="true">✂</div>
+        <div>
+          <p class="conversa-topo__nome">Barbearia do Zé</p>
+          <p class="conversa-topo__estado" data-estado>online</p>
+        </div>
+      </header>
+
+      <div class="mensagens" data-mensagens aria-live="polite"></div>
+
+      <!-- Botões de resposta rápida aparecem aqui -->
+      <div class="opcoes" data-opcoes></div>
+
+      <form class="escrever" data-formulario autocomplete="off">
+        <input type="text" class="escrever__campo" data-campo placeholder="Escreva uma mensagem" aria-label="Escreva uma mensagem" maxlength="60">
+        <button type="submit" class="escrever__enviar" aria-label="Enviar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ===== VISTA DO DONO (painel de marcações) ===== -->
+    <section class="vista vista--dono" data-vista-conteudo="dono" aria-label="Painel de marcações do dono" hidden>
+      <header class="painel-topo">
+        <p class="painel-topo__titulo">Marcações</p>
+        <p class="painel-topo__sub">Barbearia do Zé · atualiza sozinho</p>
+      </header>
+
+      <div class="resumo" data-resumo></div>
+      <div class="agenda" data-agenda></div>
+
+      <div class="painel-rodape">
+        <button class="botao-texto" data-repor>↺ Recomeçar a demonstração</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- Contador de visitas (GoatCounter): sem cookies e invisível para quem visita. -->
+  <script data-goatcounter="https://alastudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
