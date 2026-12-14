@@ -286,6 +286,37 @@ a { color: inherit; }
 .preco__valor span { color: var(--destaque); margin-left: .1em; }
 .preco__descricao { color: var(--tinta-suave); }
 
+/* Promoção de lançamento */
+.promo {
+  background: #fff1e9;
+  border: 2px dashed var(--destaque);
+  border-radius: 12px;
+  padding: .9rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.promo[hidden], .preco__riscado[hidden] { display: none; }
+.promo__selo {
+  display: inline-block;
+  margin: 0 0 .4rem;
+  background: var(--destaque);
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+}
+.promo__texto { margin: 0; font-size: .95rem; }
+.preco__valor .preco__numero { color: inherit; margin-left: 0; }
+.preco__riscado {
+  font-size: .4em;
+  color: var(--tinta-suave);
+  font-weight: 700;
+  margin-right: .3em;
+  vertical-align: middle;
+}
+
 .preco__lista { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .7rem; }
 .preco__lista li { position: relative; padding-left: 2rem; }
 .preco__lista li::before {
