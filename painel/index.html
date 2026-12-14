@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Página privada: não aparece no Google nem noutros motores de busca -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Painel · ALAS Studio</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fundo: #f7f1e6; --fundo-alt: #efe4d0; --tinta: #1f2a24; --tinta-suave: #55615a;
+      --destaque: #ff6b35; --branco: #fffdf8; --raio: 18px;
+      --letra-titulos: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+      --letra-texto: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--letra-texto); line-height: 1.5; }
+    h1, h2 { font-family: var(--letra-titulos); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 .6rem; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+    h2 { font-size: 1.25rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    .cartao { background: var(--branco); border: 2px solid var(--tinta); border-radius: var(--raio); padding: 1.2rem; margin-bottom: 1rem; }
+    .escondido { display: none !important; }
+    label { font-weight: 700; display: block; margin-bottom: .35rem; }
+    input[type=password] { width: 100%; font: inherit; padding: .7rem .9rem; border: 2px solid var(--tinta); border-radius: 12px; background: #fff; }
+    button { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--tinta); border-radius: 999px; padding: .55rem 1.1rem; background: var(--branco); color: var(--tinta); }
+    button.principal { background: var(--destaque); color: #fff; }
+    button[aria-pressed=true] { background: var(--tinta); color: var(--branco); }
+    .linha { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .erro { color: #b3261e; font-weight: 700; margin-top: .6rem; }
+    .suave { color: var(--tinta-suave); }
+    .entrar { max-width: 420px; margin: 12vh auto 0; }
+    .entrar form > * + * { margin-top: .8rem; }
+    .lembrar { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
+
+    /* Números grandes */
+    .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .numero { margin: 0; }
+    .numero b { display: block; font-family: var(--letra-titulos); font-size: 2.2rem; line-height: 1; }
+    .numero span { color: var(--tinta-suave); font-size: .95rem; }
+
+    /* Gráfico de barras por dia */
+    .grafico { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 180px; border-bottom: 1px solid var(--tinta-suave); padding-top: 1.4rem; }
+    .grafico .coluna { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+    .grafico .barra { width: 100%; background: var(--destaque); border-radius: 4px 4px 0 0; min-height: 0; }
+    .grafico .coluna:hover .barra, .grafico .coluna:focus .barra { background: #d94e1d; }
+    .eixo { display: flex; justify-content: space-between; font-size: .8rem; color: var(--tinta-suave); margin-top: .3rem; }
+    .dica { position: absolute; top: 0; left: 0; transform: translateX(-50%); background: var(--tinta); color: var(--branco); font-size: .85rem; padding: .2rem .5rem; border-radius: 8px; white-space: nowrap; pointer-events: none; }
+
+    /* Listas (páginas, origens, dispositivos) */
+    .grelha { display: grid; gap: 1rem; }
+    @media (min-width: 760px) { .grelha { grid-template-columns: 1fr 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    td { padding: .35rem 0; vertical-align: top; border-top: 1px solid var(--fundo-alt); }
+    td.n { text-align: right; font-weight: 700; padding-left: .8rem; white-space: nowrap; }
+    td .tracinho { height: 4px; background: var(--destaque); border-radius: 2px; margin-top: .25rem; opacity: .75; }
+    td .nome { word-break: break-word; }
+    .vazio { color: var(--tinta-suave); font-style: italic; }
+    header.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- ============ 1. ECRÃ DA PALAVRA-PASSE ============ -->
+  <section id="ecra-entrar" class="cartao entrar">
+    <h1>Painel</h1>
+    <form id="form-entrar">
+      <div>
+        <label for="senha">Palavra-passe</label>
+        <input id="senha" type="password" autocomplete="current-password" required autofocus>
+      </div>
+      <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar neste aparelho</label>
+      <button class="principal" type="submit">Entrar</button>
+      <p id="erro-entrar" class="erro escondido" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ============ 2. O PAINEL ============ -->
+  <section id="ecra-painel" class="escondido">
+    <header class="topo">
+      <div>
+        <h1>Visitas ao site</h1>
+        <p class="suave" id="periodo-texto"></p>
+      </div>
+      <div class="linha" role="group" aria-label="Período">
+        <button type="button" data-dias="7">7 dias</button>
+        <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+        <button type="button" data-dias="90">90 dias</button>
+        <button type="button" id="sair">Sair</button>
+      </div>
+    </header>
+
+    <p id="erro-painel" class="erro escondido" role="alert"></p>
+
+    <div class="numeros">
+      <div class="cartao numero"><b id="n-total">–</b><span>visitas no período</span></div>
+      <div class="cartao numero"><b id="n-hoje">–</b><span>visitas hoje</span></div>
+      <div class="cartao numero"><b id="n-media">–</b><span>média por dia</span></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Visitas por dia</h2>
+      <div class="grafico" id="grafico" aria-hidden="true"></div>
+      <div class="eixo"><span id="eixo-inicio"></span><span id="eixo-fim"></span></div>
+    </div>
+
+    <div class="grelha">
+      <div class="cartao"><h2>Páginas mais vistas</h2><table id="t-paginas"></table></div>
+      <div class="cartao"><h2>De onde vieram</h2><table id="t-origens"></table></div>
+      <div class="cartao"><h2>Aparelho</h2><table id="t-aparelhos"></table></div>
+      <div class="cartao"><h2>Localização</h2><table id="t-locais"></table></div>
+    </div>
+
+    <p class="suave">Dados do GoatCounter. Visitas sem origem = alguém escreveu o endereço, usou um favorito ou abriu o link numa app (ex. WhatsApp ou Instagram).</p>
+  </section>
+
+</main>
+
+<script>
+/* ---------------------------------------------------------------
+   COFRE: o código do site e a chave do GoatCounter (só de leitura),
+   encriptados com a palavra-passe do painel (AES-GCM + PBKDF2).
+   Sem a palavra-passe certa não dá para ler. Para trocar a
+   palavra-passe é preciso gerar um cofre novo.
+   --------------------------------------------------------------- */
+const COFRE = null;
+
+const CHAVE_LOCAL = "alas-painel";
+const $ = (id) => document.getElementById(id);
+let config = null;          // { site, token } depois de desbloquear
+let dias = 30;
+
+/* ---------- Encriptação ---------- */
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+async function abrirCofre(senha) {
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  const chave = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(COFRE.sal), iterations: COFRE.iteracoes, hash: "SHA-256" },
+    material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const texto = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(COFRE.iv) }, chave, b64(COFRE.dados));
+  return JSON.parse(new TextDecoder().decode(texto));
+}
+
+/* ---------- Entrar / sair ---------- */
+$("form-entrar").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const erro = $("erro-entrar");
+  erro.classList.add("escondido");
+  if (!COFRE) { erro.textContent = "O painel ainda não está configurado."; erro.classList.remove("escondido"); return; }
+  try {
+    config = await abrirCofre($("senha").value);
+  } catch {
+    erro.textContent = "Palavra-passe errada.";
+    erro.classList.remove("escondido");
+    return;
+  }
+  if ($("lembrar").checked) localStorage.setItem(CHAVE_LOCAL, JSON.stringify(config));
+  mostrarPainel();
+});
+
+$("sair").addEventListener("click", () => {
+  localStorage.removeItem(CHAVE_LOCAL);
+  location.reload();
+});
+
+function mostrarPainel() {
+  $("ecra-entrar").classList.add("escondido");
+  $("ecra-painel").classList.remove("escondido");
+  carregar();
+}
+
+document.querySelectorAll("[data-dias]").forEach((b) => b.addEventListener("click", () => {
+  dias = Number(b.dataset.dias);
+  document.querySelectorAll("[data-dias]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  carregar();
+}));
+
+/* ---------- Ir buscar dados ao GoatCounter ---------- */
+async function api(caminho, params) {
+  const url = new URL(`https://${config.site}.goatcounter.com/api/v0/${caminho}`);
+  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  const r = await fetch(url, { headers: { Authorization: `Bearer ${config.token}` } });
+  if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 1200)); return api(caminho, params); }
+  if (!r.ok) throw new Error(`GoatCounter respondeu ${r.status}`);
+  return r.json();
+}
+
+const diaISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const fmtNum = (n) => n.toLocaleString("pt-PT");
+const fmtDia = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("pt-PT", { day: "numeric", month: "short" });
+
+async function carregar() {
+  const erro = $("erro-painel");
+  erro.classList.add("escondido");
+
+  // Do início do dia (há N-1 dias) até ao fim da hora atual, em UTC e arredondado à hora
+  const inicio = new Date(); inicio.setHours(0, 0, 0, 0); inicio.setDate(inicio.getDate() - (dias - 1));
+  const fim = new Date(); fim.setMinutes(0, 0, 0); fim.setHours(fim.getHours() + 1);
+  const p = { start: inicio.toISOString(), end: fim.toISOString() };
+
+  $("periodo-texto").textContent = `${fmtDia(diaISO(inicio))} – ${fmtDia(diaISO(new Date()))}`;
+
+  try {
+    // Um pedido de cada vez (o GoatCounter aceita no máximo 4 por segundo)
+    const total = await api("stats/total", p);
+    const paginas = await api("stats/hits", { ...p, limit: 15 });
+    const origens = await api("stats/toprefs", { ...p, limit: 15 });
+    const aparelhos = await api("stats/sizes", p);
+    const locais = await api("stats/locations", { ...p, limit: 10 });
+
+    desenharTotais(total, inicio);
+    tabela("t-paginas", paginas.hits.map((h) => ({ nome: h.title ? `${h.path} · ${h.title}` : h.path, n: h.count })));
+    tabela("t-origens", origens.stats.map((s) => ({ nome: s.name || "Direto / app / favorito", n: s.count })));
+    tabela("t-aparelhos", aparelhos.stats.map((s) => ({ nome: traduzirAparelho(s.name), n: s.count })));
+    tabela("t-locais", locais.stats.map((s) => ({ nome: s.name || "Desconhecido", n: s.count })));
+  } catch (e) {
+    erro.textContent = `Não consegui ir buscar os dados (${e.message}). Tenta outra vez daqui a pouco.`;
+    erro.classList.remove("escondido");
+  }
+}
+
+function desenharTotais(total, inicio) {
+  // Junta as visitas por dia, com zeros nos dias sem visitas
+  const porDia = {};
+  (total.stats || []).forEach((s) => { porDia[s.day] = (porDia[s.day] || 0) + (s.daily || 0); });
+  const lista = [];
+  for (let d = new Date(inicio); lista.length < dias; d.setDate(d.getDate() + 1)) {
+    const k = diaISO(d);
+    lista.push({ dia: k, n: porDia[k] || 0 });
+  }
+
+  const soma = lista.reduce((a, b) => a + b.n, 0);
+  $("n-total").textContent = fmtNum(total.total ?? soma);
+  $("n-hoje").textContent = fmtNum(lista[lista.length - 1].n);
+  $("n-media").textContent = fmtNum(Math.round((soma / dias) * 10) / 10);
+
+  const max = Math.max(1, ...lista.map((x) => x.n));
+  const g = $("grafico");
+  g.innerHTML = "";
+  const dica = document.createElement("div");
+  dica.className = "dica escondido";
+  lista.forEach((x) => {
+    const col = document.createElement("div");
+    col.className = "coluna";
+    col.tabIndex = 0;
+    const barra = document.createElement("div");
+    barra.className = "barra";
+    barra.style.height = `${(x.n / max) * 100}%`;
+    col.appendChild(barra);
+    const mostrar = () => {
+      dica.textContent = `${fmtDia(x.dia)}: ${fmtNum(x.n)} ${x.n === 1 ? "visita" : "visitas"}`;
+      dica.style.left = `${col.offsetLeft + col.offsetWidth / 2}px`;
+      dica.classList.remove("escondido");
+    };
+    col.addEventListener("mouseenter", mostrar);
+    col.addEventListener("focus", mostrar);
+    col.addEventListener("click", mostrar);
+    col.addEventListener("mouseleave", () => dica.classList.add("escondido"));
+    g.appendChild(col);
+  });
+  g.appendChild(dica);
+  $("eixo-inicio").textContent = fmtDia(lista[0].dia);
+  $("eixo-fim").textContent = "hoje";
+}
+
+function tabela(id, linhas) {
+  const t = $(id);
+  t.innerHTML = "";
+  if (!linhas.length) { t.innerHTML = '<tr><td class="vazio">Ainda sem dados.</td></tr>'; return; }
+  const max = Math.max(...linhas.map((l) => l.n), 1);
+  linhas.forEach((l) => {
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("td");
+    const nome = document.createElement("div");
+    nome.className = "nome";
+    nome.textContent = l.nome;           // textContent: nunca interpreta HTML vindo de fora
+    const tr2 = document.createElement("div");
+    tr2.className = "tracinho";
+    tr2.style.width = `${(l.n / max) * 100}%`;
+    td1.append(nome, tr2);
+    const td2 = document.createElement("td");
+    td2.className = "n";
+    td2.textContent = fmtNum(l.n);
+    tr.append(td1, td2);
+    t.appendChild(tr);
+  });
+}
+
+function traduzirAparelho(n) {
+  const mapa = { "Phones": "Telemóvel", "Large phones, small tablets": "Telemóvel grande / tablet pequeno",
+    "Tablets and small laptops": "Tablet / portátil pequeno", "Computer monitors": "Computador",
+    "Computer monitors larger than HD": "Computador (ecrã grande)", "(unknown)": "Desconhecido", "": "Desconhecido" };
+  return mapa[n] ?? n;
+}
+
+/* ---------- Se já estava lembrado neste aparelho, entra logo ---------- */
+try {
+  const guardado = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || "null");
+  if (guardado && guardado.site && guardado.token) { config = guardado; mostrarPainel(); }
+} catch { /* ignora */ }
+</script>
+</body>
+</html>
